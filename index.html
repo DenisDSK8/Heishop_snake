@@ -1,0 +1,51 @@
+
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <title>Snake HEISHOP</title>
+  <style>
+    :root { color-scheme: dark; }
+    html, body { height: 100%; }
+    body { margin:0; background:#0f4d1d; display:grid; place-items:center; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    .hud { position: fixed; top: 12px; left: 12px; color: #e8ffe8; font-weight: 600; user-select:none; }
+    canvas { background:#145d25; border:3px solid #0b3b16; border-radius:10px; touch-action:none; }
+    .msg { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+           color: #e8ffe8; opacity:.9; user-select:none; text-align:center; }
+    kbd { background:#0b3b16; border:1px solid #0d6828; border-bottom-width:3px; padding:1px 6px; border-radius:4px; }
+
+    /* Leaderboard modal */
+    .overlay { position: fixed; inset:0; display:none; align-items:center; justify-content:center; background: rgba(0,0,0,.55); }
+    .card { background:#0f4d1d; color:#e8ffe8; padding:16px 18px; border:2px solid #0b3b16; border-radius:10px; width:min(92vw, 460px); box-shadow:0 10px 30px rgba(0,0,0,.4); }
+    .card h2 { margin:0 0 8px; font-size:22px; }
+    .row { display:flex; gap:8px; margin:8px 0; }
+    .row input { flex:1; padding:8px; border-radius:6px; border:1px solid #0d6828; background:#0b3b16; color:#e8ffe8; }
+    .row button { padding:8px 12px; border-radius:6px; border:1px solid #0d6828; background:#1a7d36; color:white; cursor:pointer; }
+    table { width:100%; border-collapse: collapse; margin-top:8px; }
+    th, td { text-align:left; padding:6px 4px; border-bottom:1px solid #0d6828; }
+  </style>
+</head>
+<body>
+  <div class="hud">Pontuação: <span id="score">0</span></div>
+  <canvas id="game" aria-label="Jogo da cobrinha HEISHOP" role="img"></canvas>
+  <div class="msg">Setas/WASD • <kbd>Espaço</kbd> pausa • <kbd>R</kbd> reinicia • Toque: deslize</div>
+
+  <!-- Leaderboard / Save score modal -->
+  <div class="overlay" id="overlay">
+    <div class="card">
+      <h2 id="ovTitle">Game Over</h2>
+      <div id="ovContent">
+        <div class="row" id="saveRow">
+          <input id="playerName" placeholder="Seu nome" maxlength="20" />
+          <button id="btnSave">Salvar</button>
+          <button id="btnSkip">Pular</button>
+        </div>
+        <div id="lb"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
